@@ -29,6 +29,16 @@ const menuItems: MenuItem[] = [
     ],
   },
   {
+    icon: 'ri-time-line',
+    label: 'Ponto',
+    roles: ['admin', 'executivo', 'financeiro', 'ar', 'producao', 'operador'],
+    subItems: [
+      { path: '/ponto', icon: 'ri-fingerprint-line', label: 'Registrar', roles: ['admin', 'executivo', 'financeiro', 'ar', 'producao', 'operador'] },
+      { path: '/ponto/espelho', icon: 'ri-file-list-3-line', label: 'Espelho', roles: ['admin', 'executivo', 'financeiro', 'ar', 'producao', 'operador'] },
+      { path: '/ponto/funcionarios', icon: 'ri-team-line', label: 'Funcionários', roles: ['admin', 'executivo', 'financeiro'] },
+    ],
+  },
+  {
     icon: 'ri-contacts-book-line',
     label: 'CRM',
     roles: ['admin', 'executivo', 'ar', 'operador'],
@@ -72,6 +82,7 @@ export default function Sidebar({ isOpen = true, onClose }: SidebarProps) {
     return {
       Agendas: location.pathname.startsWith('/agenda'),
       CRM: location.pathname.startsWith('/crm'),
+      Ponto: location.pathname.startsWith('/ponto'),
     };
   });
 
@@ -82,6 +93,9 @@ export default function Sidebar({ isOpen = true, onClose }: SidebarProps) {
     }
     if (location.pathname.startsWith('/crm')) {
       setExpandedMenus((prev) => ({ ...prev, CRM: true }));
+    }
+    if (location.pathname.startsWith('/ponto')) {
+      setExpandedMenus((prev) => ({ ...prev, Ponto: true }));
     }
   }, [location.pathname]);
 
