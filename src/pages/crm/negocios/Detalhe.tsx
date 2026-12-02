@@ -229,6 +229,17 @@ export default function CrmNegocioDetalhePage() {
             </>
           )}
 
+          {negocio.person_id && (
+            <Link
+              to={`/atendimento?pessoa=${negocio.person_id}`}
+              title="Abre a conversa deste cliente no Atendimento"
+              className="flex items-center gap-1.5 rounded-lg border border-dark-border px-3 py-2 text-sm text-gray-300 transition-smooth hover:bg-dark-hover hover:text-primary-teal"
+            >
+              <i className="ri-chat-3-line" />
+              Atendimento
+            </Link>
+          )}
+
           <button
             type="button"
             onClick={() => setExclusaoAberta(true)}

@@ -35,6 +35,7 @@ import CrmNegocioDetalhe from "../pages/crm/negocios/Detalhe";
 import CrmFunis from "../pages/crm/configuracoes/Funis";
 import CrmProdutos from "../pages/crm/configuracoes/Produtos";
 import CrmCamposPersonalizados from "../pages/crm/configuracoes/CamposPersonalizados";
+import ChatPage from "../pages/chat/page";
 import CrmAtividades from "../pages/crm/atividades/Lista";
 import CrmCalendario from "../pages/crm/atividades/Calendario";
 import CrmLeads from "../pages/crm/leads/Caixa";
@@ -168,6 +169,10 @@ const routes: RouteObject[] = [
   {
     path: "/covers",
     element: <CoversPage />,
+  },
+  {
+    path: "/atendimento",
+    element: <ChatPage />,
   },
   {
     path: "/crm",

@@ -28,6 +28,7 @@ const menuItems: MenuItem[] = [
       { path: '/agenda/artistas', icon: 'ri-calendar-check-line', label: 'Agenda Artistas', roles: ['admin', 'executivo', 'ar', 'producao', 'operador'] },
     ],
   },
+  { path: '/atendimento', icon: 'ri-chat-3-line', label: 'Atendimento', roles: ['admin', 'executivo', 'ar', 'producao', 'operador'] },
   {
     icon: 'ri-contacts-book-line',
     label: 'CRM',

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import CrmLayout from '../../../components/crm/CrmLayout';
 import { CRM_SUBITENS_CONTATOS } from '../../../components/crm/navegacao';
 import CrmDataTable from '../../../components/crm/CrmDataTable';
@@ -304,14 +305,24 @@ export default function CrmPessoasPage() {
         preferenciaDe="pessoa"
         onLinhaClick={abrirEdicao}
         acoesLinha={(pessoa) => (
-          <button
-            type="button"
-            onClick={() => abrirEdicao(pessoa)}
-            aria-label={`Editar ${pessoa.nome}`}
-            className="rounded p-1.5 text-gray-500 transition-smooth hover:bg-dark-hover hover:text-white"
-          >
-            <i className="ri-more-2-fill" />
-          </button>
+          <div className="flex items-center justify-end gap-1">
+            <Link
+              to={`/atendimento?pessoa=${pessoa.id}`}
+              title={`Abrir conversa com ${pessoa.nome}`}
+              aria-label={`Abrir conversa com ${pessoa.nome}`}
+              className="rounded p-1.5 text-gray-500 transition-smooth hover:bg-dark-hover hover:text-primary-teal"
+            >
+              <i className="ri-chat-3-line" />
+            </Link>
+            <button
+              type="button"
+              onClick={() => abrirEdicao(pessoa)}
+              aria-label={`Editar ${pessoa.nome}`}
+              className="rounded p-1.5 text-gray-500 transition-smooth hover:bg-dark-hover hover:text-white"
+            >
+              <i className="ri-more-2-fill" />
+            </button>
+          </div>
         )}
         vazio={
           <div>
